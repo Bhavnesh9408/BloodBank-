@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Donor Registration</title>
+  <style>
+    body { font-family: Arial; text-align:center; background:#f0f0f0; }
+    input, button { margin:8px; padding:10px; width:220px; }
+    button { background:#457b9d; color:white; border:none; border-radius:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h2>Donor Registration Form</h2>
+  <form action="/predict" method="POST">
+    <input type="text" name="name" placeholder="Name" required><br>
+    <input type="number" name="age" placeholder="Age" required><br>
+    <input type="number" name="months" placeholder="Months since last donation" required><br>
+    <input type="number" step="0.1" name="hemoglobin" placeholder="Hemoglobin (g/dL)" required><br>
+    <button type="submit">Check Eligibility</button>
+  </form>
+
+  {% if result %}
+    <h3>{{ result }}</h3>
+  {% endif %}
+
+  <a href="/">Back to Home</a>
+</body>
+</html>
